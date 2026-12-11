@@ -4,6 +4,8 @@ import type { PanInfo } from 'motion/react';
 import { WRAPPED_MEMORIES } from '../../data/michData';
 import type { MemoryMoment } from '../../data/michData';
 import { useQuest } from '../../context/QuestContext';
+import { PixelCabinRoom } from '../pixel/PixelCabinRoom';
+import { PixelCabinBorder } from '../pixel/PixelCabinBorder';
 
 const ACCENT_STYLES: Record<
     MemoryMoment['accent'],
@@ -16,12 +18,11 @@ const ACCENT_STYLES: Record<
 };
 
 export function CabinWrapped() {
-    const { foundIds, collectItem, playBeep } = useQuest();
+    const { playBeep } = useQuest();
     const [index, setIndex] = useState(0);
     const [direction, setDirection] = useState(1);
     const [missingPhotos, setMissingPhotos] = useState<Record<string, boolean>>({});
 
-    const keyFound = foundIds.includes('book-key');
     const current = WRAPPED_MEMORIES[index];
     const accent = ACCENT_STYLES[current.accent];
 
@@ -47,113 +48,62 @@ export function CabinWrapped() {
         };
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
-    });
+    }, [index]);
 
     return (
         <section
             id="wrapped"
-            className="relative overflow-hidden border-t-8 border-[#4a2518] px-4 py-16 sm:px-6 md:py-24"
+            className="relative overflow-hidden"
             style={{
                 backgroundColor: '#24130d',
                 backgroundImage:
-                    'repeating-linear-gradient(180deg, #24130d 0px, #24130d 28px, #1c0e09 28px, #1c0e09 32px)',
+                    'radial-gradient(circle at 20% 22%, rgba(255, 160, 40, 0.14), transparent 45%), repeating-linear-gradient(180deg, #24130d 0px, #24130d 28px, #1b0d08 28px, #1b0d08 32px)',
             }}
         >
-            {/* Decoración superior de cabaña: ventana nevada + chimenea pixel art */}
-            <div className="mx-auto max-w-5xl">
-                <div className="mb-10 flex flex-col items-center justify-between gap-6 md:flex-row md:items-end">
-                    {/* Título de escena */}
-                    <div className="text-center md:text-left">
-            <span className="inline-block border-2 border-[#ffb703] bg-[#3a1f16] px-3 py-1 font-(--font-arcade) text-[10px] text-[#ffb703]">
-              ESCENA 02 • LA CABAÑA
-            </span>
-                        <h2 className="mt-3 font-(--font-arcade) text-xl leading-relaxed text-[#fff3b0] sm:text-2xl md:text-3xl">
-                            MICH WRAPPED 2026
-                        </h2>
-                        <p className="mt-2 max-w-md text-base text-[#f4d5b8] sm:text-lg">
-                            8 capítulos reales de nuestra vuelta al sol. Desliza o usa las flechas para recorrerlos.
-                        </p>
-                    </div>
+            {/* Techo de troncos de madera nevados (transición Escena 1 → Escena 2) */}
+            <PixelCabinBorder variant="roof" />
 
-                    {/* Chimenea pixel art con fuego animado + Objeto 3/5 (Llave de Alicia) */}
-                    <div className="relative shrink-0">
-                        <svg
-                            viewBox="0 0 96 64"
-                            className="pixel-art h-28 w-44 sm:h-32 sm:w-48"
-                            shapeRendering="crispEdges"
-                        >
-                            {/* Ladrillos */}
-                            <rect x="8" y="16" width="80" height="48" fill="#5c2c24" />
-                            <rect x="12" y="20" width="12" height="5" fill="#73392f" />
-                            <rect x="30" y="20" width="14" height="5" fill="#73392f" />
-                            <rect x="52" y="20" width="14" height="5" fill="#73392f" />
-                            <rect x="72" y="20" width="12" height="5" fill="#73392f" />
-                            <rect x="16" y="30" width="10" height="5" fill="#73392f" />
-                            <rect x="70" y="30" width="10" height="5" fill="#73392f" />
-
-                            {/* Repisa de madera */}
-                            <rect x="4" y="12" width="88" height="6" fill="#8b4f2f" />
-                            <rect x="4" y="12" width="88" height="2" fill="#b06b43" />
-
-                            {/* Librito azul sobre la repisa (guiño a Alicia) */}
-                            <rect x="14" y="4" width="10" height="8" fill="#219ebc" />
-                            <rect x="15" y="5" width="8" height="2" fill="#a8e6ff" />
-                            <rect x="24" y="6" width="8" height="6" fill="#d62828" />
-
-                            {/* Calcetines navideños colgando */}
-                            <rect x="68" y="18" width="6" height="9" fill="#d62828" />
-                            <rect x="68" y="18" width="6" height="2" fill="#f4f7fb" />
-                            <rect x="65" y="25" width="4" height="3" fill="#d62828" />
-
-                            <rect x="78" y="18" width="6" height="9" fill="#2d6a4f" />
-                            <rect x="78" y="18" width="6" height="2" fill="#f4f7fb" />
-                            <rect x="75" y="25" width="4" height="3" fill="#2d6a4f" />
-
-                            {/* Hueco de la chimenea */}
-                            <rect x="28" y="34" width="40" height="30" fill="#140906" />
-
-                            {/* Troncos */}
-                            <rect x="34" y="56" width="28" height="5" fill="#4a2518" />
-                            <rect x="38" y="54" width="20" height="3" fill="#6b3420" />
-
-                            {/* Fuego animado por pasos */}
-                            <g style={{ animation: 'bulb-blink 0.55s steps(2, end) infinite' }}>
-                                <rect x="40" y="44" width="16" height="12" fill="#e85d04" />
-                                <rect x="43" y="40" width="10" height="6" fill="#f48c06" />
-                                <rect x="46" y="36" width="4" height="5" fill="#ffba08" />
-                                <rect x="44" y="48" width="8" height="6" fill="#ffe169" />
-                            </g>
-
-                            {/* Objeto oculto 3/5: Llave dorada de Alicia en la repisa */}
-                            {!keyFound && (
-                                <g
-                                    onClick={() => collectItem('book-key')}
-                                    className="cursor-pointer"
-                                >
-                                    <rect x="45" y="5" width="5" height="5" fill="#ffe169" />
-                                    <rect x="46" y="6" width="3" height="3" fill="#24130d" />
-                                    <rect x="50" y="7" width="8" height="2" fill="#ffe169" />
-                                    <rect x="55" y="9" width="2" height="2" fill="#ffb703" />
-                                    <rect x="52" y="9" width="1" height="2" fill="#ffb703" />
-                                    <rect
-                                        x="43"
-                                        y="3"
-                                        width="17"
-                                        height="9"
-                                        fill="none"
-                                        stroke="#ffe169"
-                                        strokeWidth="0.8"
-                                        style={{ animation: 'bulb-blink 0.85s steps(2, end) infinite' }}
-                                    />
-                                    <title>Una llave dorada brilla junto a los libros en la repisa...</title>
-                                </g>
-                            )}
-                        </svg>
-                    </div>
+            <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20">
+                {/* Encabezado de la Escena 02 */}
+                <div className="mb-8 text-center">
+          <span className="inline-block border-2 border-[#ffb703] bg-[#3a1f16] px-3 py-1 font-(--font-arcade) text-[10px] text-[#ffb703]">
+            ESCENA 02 • DENTRO DE LA CABAÑA
+          </span>
+                    <h2 className="mt-3 font-(--font-arcade) text-xl leading-relaxed text-[#fff3b0] sm:text-2xl md:text-3xl">
+                        MICH WRAPPED 2026
+                    </h2>
+                    <p className="mx-auto mt-2 max-w-xl text-base text-[#f4d5b8] sm:text-lg">
+                        Ponte cómoda junto a la chimenea, acaricia a Michael y recorre los 8 capítulos de nuestra vuelta al sol.
+                    </p>
                 </div>
 
-                {/* Cartucho interactivo del Wrapped */}
+                {/* Diorama 16-bit interactivo de la cabaña navideña */}
+                <div className="mb-10">
+                    <PixelCabinRoom />
+                </div>
+
+                {/* Cartucho / Álbum interactivo del Wrapped */}
                 <div className="pixel-box-warm relative mx-auto max-w-4xl p-4 sm:p-6 md:p-8">
+                    {/* Serie de foquitos cálidos decorando el borde superior del álbum */}
+                    <div className="mb-4 flex items-center justify-between px-1">
+            <span className="font-(--font-arcade) text-[9px] text-[#ffe169]">
+              ÁLBUM DE RECUERDOS • 2025—2026
+            </span>
+                        <div className="flex items-center gap-2" aria-hidden="true">
+                            {['#ff4d6d', '#ffb703', '#52b788', '#4cc9f0', '#ffb703'].map((c, i) => (
+                                <span
+                                    key={i}
+                                    className="inline-block h-2 w-2 border border-[#070d1f]"
+                                    style={{
+                                        backgroundColor: c,
+                                        animation: 'bulb-blink 1.3s steps(2, end) infinite',
+                                        animationDelay: `${i * 0.22}s`,
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    </div>
+
                     {/* Barras de progreso estilo Stories (8 segmentos) */}
                     <div className="mb-6 grid grid-cols-8 gap-1.5 sm:gap-2">
                         {WRAPPED_MEMORIES.map((item, idx) => (
@@ -191,7 +141,9 @@ export function CabinWrapped() {
                             >
                                 {/* Columna de foto real / collage */}
                                 <div className="md:col-span-5">
-                                    <div className={`border-4 ${accent.border} bg-[#140906] p-2 shadow-[6px_6px_0_#0f0704]`}>
+                                    <div
+                                        className={`border-4 ${accent.border} bg-[#140906] p-2 shadow-[6px_6px_0_#0f0704]`}
+                                    >
                                         <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#1c0e09]">
                                             {!missingPhotos[current.id] ? (
                                                 <img
@@ -218,7 +170,6 @@ export function CabinWrapped() {
                                                 </div>
                                             )}
 
-                                            {/* Etiqueta de capítulo sobre la esquina */}
                                             <span className="absolute top-2 left-2 border-2 border-[#070d1f] bg-[#0b132b]/90 px-2 py-1 font-(--font-arcade) text-[9px] text-[#ffe169]">
                         {current.order}
                       </span>
@@ -298,6 +249,9 @@ export function CabinWrapped() {
                     </a>
                 </div>
             </div>
+
+            {/* Base de troncos y carámbanos (transición Escena 2 → Escena 3) */}
+            <PixelCabinBorder variant="floor" />
         </section>
     );
 }

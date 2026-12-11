@@ -1,5 +1,6 @@
 import { QuestProvider } from './context/QuestContext';
 import { SnowCanvas } from './components/canvas/SnowCanvas';
+import { PixelCursorTrail } from './components/canvas/PixelCursorTrail';
 import { GarlandHeader } from './components/scenes/GarlandHeader';
 import { HeroCountdown } from './components/scenes/HeroCountdown';
 import { CabinWrapped } from './components/scenes/CabinWrapped';
@@ -13,6 +14,7 @@ export function App() {
         <QuestProvider>
             <div className="relative min-h-screen bg-[#0b132b] text-[#f4f7fb]">
                 <SnowCanvas />
+                <PixelCursorTrail />
                 <GarlandHeader />
 
                 <main className="relative z-10">

@@ -182,3 +182,96 @@
     opacity: 1;
   }
 }
+
+/* Fuego hogareño multicapa (efecto 16-bit por pasos) */
+@keyframes fire-dance {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2px) scaleY(1.08);
+  }
+}
+
+@keyframes fire-core {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-1px) scaleX(0.92);
+    opacity: 1;
+  }
+}
+
+/* Chispas subiendo dentro de la chimenea */
+@keyframes ember-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(3px, -16px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-2px, -32px);
+    opacity: 0;
+  }
+}
+
+/* Vapor subiendo de las tazas de chocolate caliente */
+@keyframes steam-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  70% {
+    transform: translate(2px, -10px);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-1px, -18px);
+    opacity: 0;
+  }
+}
+
+/* Respiración y colita de Michael dormido */
+@keyframes cat-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes cat-tail {
+  0%,
+  75%,
+  100% {
+    transform: translate(0, 0);
+  }
+  85% {
+    transform: translate(2px, -2px);
+  }
+  92% {
+    transform: translate(1px, -1px);
+  }
+}
+
+/* Nieve cayendo por fuera del ventanal */
+@keyframes window-snow {
+  0% {
+    transform: translateY(-14px);
+  }
+  100% {
+    transform: translateY(112px);
+  }
+}

@@ -61,7 +61,7 @@ export function TreePlaza() {
     return (
         <section
             id="tree"
-            className="relative overflow-hidden border-t-8 border-[#162447] px-4 py-16 sm:px-6 md:py-24"
+            className="relative overflow-hidden px-4 py-16 sm:px-6 md:py-24"
             style={{
                 background: 'linear-gradient(180deg, #0b132b 0%, #102042 65%, #162447 100%)',
             }}
