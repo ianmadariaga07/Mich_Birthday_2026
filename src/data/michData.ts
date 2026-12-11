@@ -172,16 +172,6 @@ export const HIDDEN_ITEMS: HiddenItem[] = [
     },
 ];
 
-export interface TreeOrb {
-    id: string;
-    x: number;
-    y: number;
-    color: string;
-    highlight: string;
-    title: string;
-    note: string;
-}
-
 export interface GiftCoupon {
     id: string;
     boxColor: string;
@@ -190,6 +180,19 @@ export interface GiftCoupon {
     title: string;
     detail: string;
     code: string;
+}
+
+export interface TreeOrb {
+    id: string;
+    x: number;
+    y: number;
+    color: string;
+    highlight: string;
+    title: string;
+    note: string;
+    photo: string;
+    polaroidCaption: string;
+    tilt: number;
 }
 
 export const TREE_ORBS: TreeOrb[] = [
@@ -201,6 +204,9 @@ export const TREE_ORBS: TreeOrb[] = [
         highlight: '#ff8fa3',
         title: 'Tu sonrisa en fotos',
         note: 'Sin importar si es en el metro, en un museo o comiendo elotes, siempre sales increíble.',
+        photo: '/photos/02-expo-arte.webp',
+        polaroidCaption: 'Expo de arte • 2026',
+        tilt: -3,
     },
     {
         id: 'orb-2',
@@ -210,6 +216,9 @@ export const TREE_ORBS: TreeOrb[] = [
         highlight: '#fff3b0',
         title: 'Nuestros outfits en match',
         note: 'Desde los suéteres navideños hasta Gwen y Miles: siempre subimos el nivel cuando coordinamos.',
+        photo: '/photos/01-sueteres-navidad.webp',
+        polaroidCaption: 'Suéteres navideños ♥',
+        tilt: 2.5,
     },
     {
         id: 'orb-3',
@@ -219,6 +228,9 @@ export const TREE_ORBS: TreeOrb[] = [
         highlight: '#d9f0ff',
         title: 'Día de Acuario Michin',
         note: 'Tiburones, medusas rojas y un camaleón mirando fijo. Hay que repetir plan pronto.',
+        photo: '/photos/05-acuario-michin.webp',
+        polaroidCaption: 'Acuario Michin • May',
+        tilt: -2,
     },
     {
         id: 'orb-4',
@@ -228,6 +240,9 @@ export const TREE_ORBS: TreeOrb[] = [
         highlight: '#ffd6e0',
         title: 'Team Michael',
         note: 'El licenciado gatito negro más elegante del 2026.',
+        photo: '/photos/06-michael-graduado.webp',
+        polaroidCaption: 'Lic. Michael 🎓',
+        tilt: 3,
     },
     {
         id: 'orb-5',
@@ -237,6 +252,9 @@ export const TREE_ORBS: TreeOrb[] = [
         highlight: '#ffffff',
         title: '500+ días contigo',
         note: 'Cada mes contigo suma historias, risas y collages nuevos que vale la pena guardar.',
+        photo: '/photos/07-500-dias.webp',
+        polaroidCaption: '500 days • 25 Sep',
+        tilt: -2.5,
     },
     {
         id: 'orb-6',
@@ -246,6 +264,9 @@ export const TREE_ORBS: TreeOrb[] = [
         highlight: '#a8e6ff',
         title: 'Nivel 22 desbloqueado',
         note: 'Que este nuevo año de vida venga lleno de logros, libros buenos y momentos tranquilos.',
+        photo: '/photos/08-gwen-miles.webp',
+        polaroidCaption: 'Gwen & Miles • Lvl 22',
+        tilt: 2,
     },
 ];
 

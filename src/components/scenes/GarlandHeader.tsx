@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useQuest } from '../../context/QuestContext';
 
-type SceneId = 'hero' | 'wrapped' | 'tree' | 'letter';
+type SceneId = 'hero' | 'wrapped' | 'tree' | 'letter' | 'footer';
 
 const SCENE_THEMES: Record<
     SceneId,
@@ -26,9 +26,15 @@ const SCENE_THEMES: Record<
         activeText: 'text-[#52b788]',
     },
     letter: {
-        barBg: 'bg-[#050914]/95',
+        barBg: 'bg-[#4a0a12]/95',
+        border: 'border-[#8c1d24]',
+        linkText: 'text-[#f4d5b8]',
+        activeText: 'text-[#ffe169]',
+    },
+    footer: {
+        barBg: 'bg-[#090d1c]/95',
         border: 'border-[#273763]',
-        linkText: 'text-[#c9d6ff]',
+        linkText: 'text-[#a8e6ff]',
         activeText: 'text-[#ffb703]',
     },
 };

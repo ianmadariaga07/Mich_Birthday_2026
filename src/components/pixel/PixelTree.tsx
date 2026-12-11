@@ -6,6 +6,7 @@ interface PixelTreeProps {
     onSelectOrb: (id: string) => void;
     starClicks: number;
     onStarClick: () => void;
+    userWish: string | null;
 }
 
 // Posiciones ajustadas para el árbol imponente 160x204
@@ -52,6 +53,7 @@ export function PixelTree({
                               onSelectOrb,
                               starClicks,
                               onStarClick,
+                              userWish,
                           }: PixelTreeProps) {
     const { foundIds, collectItem } = useQuest();
     const chameleonFound = foundIds.includes('chameleon-badge');
@@ -248,6 +250,50 @@ export function PixelTree({
                         </g>
                     );
                 })}
+
+                {/* ==================== 7ª ESFERA ESPECIAL: DESEO DE MICH (LOCALSTORAGE) ==================== */}
+                {userWish && (
+                    <g
+                        onClick={() => onSelectOrb('orb-wish')}
+                        className="cursor-pointer"
+                        role="button"
+                        aria-label="Tu esfera de deseo del Nivel 22"
+                    >
+                        {/* Halo dorado pulsante */}
+                        <rect
+                            x="71"
+                            y="98"
+                            width="19"
+                            height="19"
+                            fill="#ffe169"
+                            opacity="0.28"
+                            style={{ animation: 'bulb-blink 0.9s steps(2, end) infinite' }}
+                        />
+                        {selectedOrbId === 'orb-wish' && (
+                            <rect
+                                x="72"
+                                y="99"
+                                width="17"
+                                height="17"
+                                fill="none"
+                                stroke="#ffffff"
+                                strokeWidth="1.5"
+                                style={{ animation: 'bulb-blink 0.65s steps(2, end) infinite' }}
+                            />
+                        )}
+                        <rect x="78" y="100" width="5" height="2" fill="#ffffff" />
+                        <rect x="74" y="102" width="13" height="13" fill="#070d1f" />
+                        <rect x="75" y="103" width="11" height="11" fill="#ffb703" />
+                        <rect x="76" y="104" width="9" height="9" fill="#ffe169" />
+                        {/* Corazón pixelado rojo en el centro de la esfera de deseo */}
+                        <rect x="78" y="106" width="2" height="2" fill="#d62828" />
+                        <rect x="81" y="106" width="2" height="2" fill="#d62828" />
+                        <rect x="78" y="108" width="5" height="2" fill="#d62828" />
+                        <rect x="79" y="110" width="3" height="1" fill="#d62828" />
+                        <rect x="80" y="111" width="1" height="1" fill="#d62828" />
+                        <title>★ Tu deseo del Nivel 22 (clic para leer o editar)</title>
+                    </g>
+                )}
 
                 {/* ==================== OBJETO OCULTO 4/5: CAMALEÓN DEL ACUARIO ==================== */}
                 {!chameleonFound && (

@@ -6,6 +6,7 @@ import { HeroCountdown } from './components/scenes/HeroCountdown';
 import { CabinWrapped } from './components/scenes/CabinWrapped';
 import { TreePlaza } from './components/scenes/TreePlaza';
 import { FinalLetter } from './components/scenes/FinalLetter';
+import { FooterScene } from './components/scenes/FooterScene';
 import { QuestHud } from './components/ui/QuestHud';
 import { AchievementToast } from './components/ui/AchievementToast';
 
@@ -22,6 +23,7 @@ export function App() {
                     <CabinWrapped />
                     <TreePlaza />
                     <FinalLetter />
+                    <FooterScene />
                 </main>
 
                 <QuestHud />

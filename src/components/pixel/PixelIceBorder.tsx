@@ -2,7 +2,7 @@ export function PixelIceBorder() {
     return (
         <div
             aria-hidden="true"
-            className="pointer-events-none relative z-10 flex w-full justify-center overflow-hidden bg-[#070d1f] select-none"
+            className="pointer-events-none relative z-10 flex w-full justify-center overflow-hidden bg-[#4a0a12] select-none"
         >
             {Array.from({ length: 14 }).map((_, idx) => (
                 <svg
@@ -14,7 +14,7 @@ export function PixelIceBorder() {
                     {/* Fondo superior igual a la nieve baja de la Plaza (#a8e6ff) */}
                     <rect x="0" y="0" width="160" height="12" fill="#a8e6ff" />
                     {/* Fondo inferior igual a la Escena 4 (#070d1f) */}
-                    <rect x="0" y="12" width="160" height="60" fill="#070d1f" />
+                    <rect x="0" y="12" width="160" height="60" fill="#4a0a12" />
 
                     {/* Cornisa de nieve y hielo compacto */}
                     <path
