@@ -275,3 +275,50 @@
     transform: translateY(112px);
   }
 }
+
+/* El Grinch asomándose cada cierto tiempo detrás del pino */
+@keyframes grinch-peek {
+  0%,
+  36%,
+  100% {
+    transform: translate3d(26px, 0, 0);
+  }
+  44%,
+  72% {
+    transform: translate3d(0, 0, 0);
+  }
+  80% {
+    transform: translate3d(26px, 0, 0);
+  }
+}
+
+/* Gotitas / cristalitos de hielo cayendo desde las estalactitas */
+@keyframes icicle-drop {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+/* Pulso escalonado para la estrella del gran árbol */
+@keyframes star-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
