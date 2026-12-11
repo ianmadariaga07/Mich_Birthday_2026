@@ -57,7 +57,7 @@ export function HeroCountdown() {
     return (
         <section
             id="hero"
-            className="relative flex min-h-[calc(100vh-5rem)] w-full flex-col items-center justify-between overflow-hidden px-4 pt-2 pb-24 sm:px-6"
+            className="relative flex min-h-[calc(100vh-4rem)] w-full flex-col items-center justify-start gap-6 overflow-hidden px-4 pt-2 pb-44 sm:px-6 sm:pb-52 md:pb-60"
         >
             <PixelVillage />
 

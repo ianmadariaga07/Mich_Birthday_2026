@@ -22,9 +22,9 @@ export interface HiddenItem {
 export const BIRTHDAY_CONFIG = {
     nickname: 'Mich',
     age: 22,
-    // 11 de diciembre de 2026 a las 7:34 AM (hora CDMX -06:00). Cambia a 19:34:00 si es PM.
-    targetISO: '2026-12-11T07:34:00-06:00',
-    birthTimeLabel: '07:34 HRS',
+    //11 de diciembre de 2026 a las 7:34 PM (hora CDMX -06:00)
+    targetISO: '2026-12-11T19:34:00-06:00',
+    birthTimeLabel: '7:34 PM',
 };
 
 export const WRAPPED_MEMORIES: MemoryMoment[] = [
@@ -146,7 +146,7 @@ export const HIDDEN_ITEMS: HiddenItem[] = [
         id: 'spidey-pin',
         name: 'Pin Spider-Verse',
         scene: 'hero',
-        hint: 'Algo rojo y azul brilla escondido entre los tejados del pueblo nevado.',
+        hint: 'Algo rojo y azul cuelga del farol iluminado en la esquina izquierda de la aldea.',
         foundMessage: 'Logro: ¡Pin de Gwen & Miles encontrado!',
     },
     {
@@ -284,7 +284,7 @@ export const BIRTHDAY_LETTER = {
     paragraphs: [
         'Feliz cumpleaños, Mich. Quise armar este pequeño mundo navideño porque un mensaje normal se quedaba corto para todo lo que vivimos desde tu cumpleaños pasado.',
         'Gracias por cada salida improvisada, por nuestras tardes de libros y museos, por los elotes, por ser mi Gwen favorita, por cuidar a Michael y por hacer que estos más de 500 días se sientan como mi etapa favorita.',
-        'Hoy estrenas tus 22 años a las 07:34 y solo deseo que este nuevo nivel te traiga paz, orgullo por todo lo que logras y muchísimas aventuras más juntos.',
+        'Hoy estrenas tus 22 años a las 7:34 PM y solo deseo que este nuevo nivel te traiga paz, orgullo por todo lo que logras y muchísimas aventuras más juntos.',
     ],
     signature: 'Con todo mi cariño, siempre en tu equipo ♥',
     secretChestTitle: 'PREMIO SECRETO DESBLOQUEADO (5/5)',

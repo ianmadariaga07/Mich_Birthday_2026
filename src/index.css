@@ -59,3 +59,126 @@
 .animate-bulb {
   animation: bulb-blink 1.6s steps(2, end) infinite;
 }
+
+/* Trineo de Santa cruzando el cielo cada 24s */
+@keyframes santa-flight {
+  0% {
+    transform: translate3d(115vw, 18px, 0);
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  18% {
+    transform: translate3d(55vw, -6px, 0);
+  }
+  34% {
+    transform: translate3d(-260px, 14px, 0);
+    opacity: 1;
+  }
+  36%,
+  100% {
+    transform: translate3d(-260px, 14px, 0);
+    opacity: 0;
+  }
+}
+
+/* Regalos cayendo desde el trineo mientras cruza */
+@keyframes gift-drop {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  95% {
+    transform: translate3d(-14px, 170px, 0);
+    opacity: 0;
+  }
+}
+
+/* Niños / aldeanos caminando en bucle por la calle nevada */
+@keyframes walk-across-right {
+  0% {
+    transform: translate3d(-12vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(112vw, 0, 0);
+  }
+}
+
+@keyframes walk-across-left {
+  0% {
+    transform: translate3d(112vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(-12vw, 0, 0);
+  }
+}
+
+/* Pasitos pixelados (rebote de 2px estilo 8-bit) */
+@keyframes pixel-step {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+/* Bola de nieve volando entre dos niños jugando */
+@keyframes snowball-toss {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(26px, -14px, 0);
+    opacity: 1;
+  }
+  88% {
+    transform: translate3d(52px, -2px, 0);
+    opacity: 1;
+  }
+  95% {
+    transform: translate3d(52px, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* Humo pixelado subiendo de las chimeneas */
+@keyframes chimney-smoke {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(3px, -9px);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(6px, -18px);
+    opacity: 0;
+  }
+}
+
+/* Parpadeo cálido sutil para luz de ventanas y faroles */
+@keyframes warm-glow {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}

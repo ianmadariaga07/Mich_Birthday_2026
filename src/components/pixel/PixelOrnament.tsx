@@ -10,10 +10,38 @@ interface PixelOrnamentProps {
 }
 
 const PALETTE = {
-    red: { base: '#d62828', dark: '#8c1616', light: '#ff6b6b', stripe: '#ffb703' },
-    gold: { base: '#e09f1f', dark: '#9e6208', light: '#ffe169', stripe: '#d62828' },
-    cyan: { base: '#219ebc', dark: '#125e75', light: '#8ecae6', stripe: '#f4f7fb' },
-    green: { base: '#2d6a4f', dark: '#1b4332', light: '#52b788', stripe: '#ffb703' },
+    red: {
+        base: '#d62828',
+        mid: '#b51d1d',
+        dark: '#7a1111',
+        light: '#ff758f',
+        stripe: '#ffb703',
+        badgeBorder: '#ff758f',
+    },
+    gold: {
+        base: '#e09f1f',
+        mid: '#c48412',
+        dark: '#855306',
+        light: '#fff3b0',
+        stripe: '#d62828',
+        badgeBorder: '#ffe169',
+    },
+    cyan: {
+        base: '#219ebc',
+        mid: '#1982a0',
+        dark: '#0f4c63',
+        light: '#b8ecff',
+        stripe: '#f4f7fb',
+        badgeBorder: '#a8e6ff',
+    },
+    green: {
+        base: '#2d6a4f',
+        mid: '#23553f',
+        dark: '#143325',
+        light: '#74c69d',
+        stripe: '#ffb703',
+        badgeBorder: '#74c69d',
+    },
 };
 
 export function PixelOrnament({
@@ -31,70 +59,93 @@ export function PixelOrnament({
             type="button"
             onClick={onTap}
             style={{ transformOrigin: 'top center' }}
-            animate={{ rotate: [-2.2, 2.2, -2.2] }}
-            transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: swayDelay }}
-            whileHover={{ rotate: 6, scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            animate={{ rotate: [-1.5, 1.5, -1.5] }}
+            transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: swayDelay }}
+            whileHover={{ rotate: 4, scale: 1.05 }}
+            whileTap={{ scale: 0.96 }}
             className="group relative flex cursor-pointer flex-col items-center focus:outline-none"
             aria-label={`${value} ${label}`}
         >
-            {/* Hilo pixelado colgando desde arriba */}
+            {/* Hilo dorado pixelado */}
             <div
                 style={{ height: `${stringHeight}px` }}
-                className="w-[3px] bg-[#ffb703]/80 shadow-[2px_0_0_rgba(7,13,31,0.7)]"
+                className="w-[3px] bg-[#ffb703] shadow-[2px_0_0_rgba(7,13,31,0.8)]"
             />
 
-            {/* Esfera pixel art */}
-            <div className="relative h-24 w-24 sm:h-28 sm:w-28 md:h-32 md:w-32">
+            {/* Esfera pixel art 32x36 */}
+            <div className="relative h-28 w-28 sm:h-32 sm:w-32 md:h-36 md:w-36">
                 <svg
-                    viewBox="0 0 28 32"
-                    className="pixel-art h-full w-full drop-shadow-[0_6px_0_rgba(7,13,31,0.75)]"
+                    viewBox="0 0 32 36"
+                    className="pixel-art h-full w-full drop-shadow-[0_6px_0_rgba(7,13,31,0.8)]"
                     shapeRendering="crispEdges"
                 >
                     {/* Aro superior */}
-                    <rect x="12" y="0" width="4" height="1" fill="#ffb703" />
-                    <rect x="11" y="1" width="1" height="2" fill="#ffb703" />
-                    <rect x="16" y="1" width="1" height="2" fill="#ffb703" />
+                    <rect x="14" y="0" width="4" height="1" fill="#ffe169" />
+                    <rect x="13" y="1" width="1" height="2" fill="#ffb703" />
+                    <rect x="18" y="1" width="1" height="2" fill="#ffb703" />
 
-                    {/* Casquillo metálico */}
-                    <rect x="10" y="3" width="8" height="3" fill="#e09f1f" />
-                    <rect x="11" y="3" width="2" height="3" fill="#ffe169" />
-                    <rect x="16" y="3" width="2" height="3" fill="#9e6208" />
+                    {/* Casquillo dorado detallado */}
+                    <rect x="11" y="3" width="10" height="4" fill="#070d1f" />
+                    <rect x="12" y="4" width="8" height="3" fill="#e09f1f" />
+                    <rect x="13" y="4" width="2" height="3" fill="#fff3b0" />
+                    <rect x="18" y="4" width="2" height="3" fill="#9e6208" />
 
-                    {/* Contorno oscuro pixelado de la esfera */}
+                    {/* Contorno exterior oscuro */}
                     <path
-                        d="M9 6 H19 V7 H22 V9 H24 V12 H25 V22 H24 V25 H22 V27 H19 V29 H9 V27 H6 V25 H4 V22 H3 V12 H4 V9 H6 V7 H9 Z"
+                        d="M11 7 H21 V8 H24 V10 H26 V12 H28 V15 H29 V25 H28 V28 H26 V30 H24 V32 H21 V33 H11 V32 H8 V30 H6 V28 H4 V25 H3 V15 H4 V12 H6 V10 H8 V8 H11 Z"
                         fill="#070d1f"
                     />
 
                     {/* Cuerpo base */}
                     <path
-                        d="M9 7 H19 V8 H21 V10 H23 V12 H24 V22 H23 V24 H21 V26 H19 V28 H9 V26 H7 V24 H5 V22 H4 V12 H5 V10 H7 V8 H9 Z"
+                        d="M11 8 H21 V9 H23 V11 H25 V13 H27 V15 H28 V25 H27 V27 H25 V29 H23 V31 H21 V32 H11 V31 H9 V29 H7 V27 H5 V25 H4 V15 H5 V13 H7 V11 H9 V9 H11 Z"
                         fill={p.base}
                     />
 
-                    {/* Sombra inferior derecha */}
+                    {/* Sombra media derecha e inferior */}
                     <path
-                        d="M22 12 H24 V22 H23 V24 H21 V26 H19 V28 H11 V26 H17 V24 H20 V21 H22 Z"
+                        d="M24 12 H25 V13 H27 V15 H28 V25 H27 V27 H25 V29 H23 V31 H21 V32 H12 V30 H19 V29 H22 V27 H24 V24 H25 V15 H24 Z"
+                        fill={p.mid}
+                    />
+                    <path
+                        d="M26 15 H28 V25 H27 V27 H25 V29 H23 V31 H21 V32 H15 V31 H20 V29 H23 V27 H25 V24 H26 Z"
                         fill={p.dark}
                     />
 
-                    {/* Banda decorativa pixelada en la parte superior e inferior */}
-                    <rect x="5" y="11" width="18" height="1" fill={p.stripe} opacity="0.85" />
-                    <rect x="5" y="23" width="18" height="1" fill={p.stripe} opacity="0.85" />
+                    {/* Franjas decorativas arriba y abajo (dejan el centro libre para el número) */}
+                    <rect x="7" y="11" width="18" height="1" fill={p.stripe} />
+                    <rect x="9" y="12" width="14" height="1" fill="#070d1f" opacity="0.22" />
+                    <rect x="7" y="28" width="18" height="1" fill={p.stripe} />
 
-                    {/* Reflejo pixelado superior izquierdo */}
-                    <rect x="7" y="9" width="3" height="1" fill={p.light} />
-                    <rect x="6" y="10" width="2" height="3" fill={p.light} />
-                    <rect x="7" y="10" width="1" height="1" fill="#ffffff" />
+                    {/* Destello pixelado superior izquierdo */}
+                    <rect x="8" y="10" width="3" height="1" fill={p.light} />
+                    <rect x="6" y="12" width="3" height="2" fill={p.light} />
+                    <rect x="6" y="14" width="2" height="3" fill={p.light} />
+                    <rect x="7" y="12" width="1" height="2" fill="#ffffff" />
+
+                    {/* Pequeño rebote de luz inferior */}
+                    <rect x="10" y="30" width="4" height="1" fill={p.light} opacity="0.45" />
                 </svg>
 
-                {/* Número y etiqueta encima de la esfera */}
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pt-4">
-          <span className="font-(--font-arcade) text-base text-white drop-shadow-[2px_2px_0_#070d1f] sm:text-xl md:text-2xl">
+                {/* Número principal grande y nítido en el centro */}
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center pt-3">
+          <span
+              className="font-(--font-arcade) text-[20px] leading-none tracking-tight text-white tabular-nums sm:text-[24px] md:text-[26px]"
+              style={{
+                  textShadow:
+                      '2px 0 0 #070d1f, -2px 0 0 #070d1f, 0 2px 0 #070d1f, 0 -2px 0 #070d1f, 2px 3px 0 #070d1f',
+              }}
+          >
             {value}
           </span>
-                    <span className="mt-1 font-(--font-arcade) text-[7px] tracking-wider text-[#f4f7fb]/90 drop-shadow-[1px_1px_0_#070d1f] sm:text-[8px]">
+                </div>
+
+                {/* Plaquita propia para la etiqueta (nunca choca con las franjas) */}
+                <div className="pointer-events-none absolute inset-x-0 -bottom-1 flex justify-center">
+          <span
+              style={{ borderColor: p.badgeBorder }}
+              className="border-2 bg-[#070d1f] px-2 py-0.5 font-(--font-arcade) text-[7px] leading-none tracking-wider text-[#f4f7fb] shadow-[0_3px_0_rgba(7,13,31,0.85)] sm:text-[8px]"
+          >
             {label}
           </span>
                 </div>
