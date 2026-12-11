@@ -9,6 +9,28 @@ interface FooterSceneProps {
 }
 
 function PixelSocialIcon({ platform }: { platform: SocialLink['platform'] }) {
+    if (platform === 'facebook') {
+        return (
+            <svg viewBox="0 0 12 12" className="pixel-art h-4 w-4 shrink-0" shapeRendering="crispEdges">
+                <rect x="1" y="1" width="10" height="10" fill="#1877f2" />
+                <rect x="6" y="3" width="3" height="2" fill="#ffffff" />
+                <rect x="5" y="5" width="2" height="6" fill="#ffffff" />
+                <rect x="4" y="6" width="4" height="1" fill="#ffffff" />
+            </svg>
+        );
+    }
+    if (platform === 'linkedin') {
+        return (
+            <svg viewBox="0 0 12 12" className="pixel-art h-4 w-4 shrink-0" shapeRendering="crispEdges">
+                <rect x="1" y="1" width="10" height="10" fill="#0a66c2" />
+                <rect x="3" y="3" width="1" height="1" fill="#ffffff" />
+                <rect x="3" y="5" width="1" height="4" fill="#ffffff" />
+                <rect x="5" y="5" width="1" height="4" fill="#ffffff" />
+                <rect x="6" y="5" width="2" height="1" fill="#ffffff" />
+                <rect x="8" y="6" width="1" height="3" fill="#ffffff" />
+            </svg>
+        );
+    }
     if (platform === 'instagram') {
         return (
             <svg viewBox="0 0 12 12" className="pixel-art h-4 w-4 shrink-0" shapeRendering="crispEdges">

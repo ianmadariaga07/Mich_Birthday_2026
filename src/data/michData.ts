@@ -203,7 +203,7 @@ export const TREE_ORBS: TreeOrb[] = [
         color: '#d62828',
         highlight: '#ff8fa3',
         title: 'Tu sonrisa en fotos',
-        note: 'Sin importar si es en el metro, en un museo o comiendo elotes, siempre sales increíble.',
+        note: 'Sin importar si es en el metro, en un museo o comiendo elotes, siempre sales bien chula.',
         photo: '/photos/02-expo-arte.webp',
         polaroidCaption: 'Expo de arte • 2026',
         tilt: -3,
@@ -215,7 +215,7 @@ export const TREE_ORBS: TreeOrb[] = [
         color: '#ffb703',
         highlight: '#fff3b0',
         title: 'Nuestros outfits en match',
-        note: 'Desde los suéteres navideños hasta Gwen y Miles: siempre subimos el nivel cuando coordinamos.',
+        note: 'Desde los suéteres navideños hasta Gwen y Miles: siempre twins.',
         photo: '/photos/01-sueteres-navidad.webp',
         polaroidCaption: 'Suéteres navideños ♥',
         tilt: 2.5,
@@ -227,7 +227,7 @@ export const TREE_ORBS: TreeOrb[] = [
         color: '#4cc9f0',
         highlight: '#d9f0ff',
         title: 'Día de Acuario Michin',
-        note: 'Tiburones, medusas rojas y un camaleón mirando fijo. Hay que repetir plan pronto.',
+        note: 'Tiburones, medusas rojas y un camaleón mirando fijo. Hay que repetirlo.',
         photo: '/photos/05-acuario-michin.webp',
         polaroidCaption: 'Acuario Michin • May',
         tilt: -2,
@@ -285,9 +285,9 @@ export const GIFT_COUPONS: GiftCoupon[] = [
         boxColor: '#219ebc',
         ribbonColor: '#f4f7fb',
         label: 'REGALO #2',
-        title: 'Cita cultural sorpresa',
-        detail: 'Museo, expo de arte o escapada de fotos para armar nuestro primer collage del Nivel 22.',
-        code: 'CUPÓN-EXPO-22',
+        title: 'Salida al Cine',
+        detail: 'Una cita en el cine para nuestro primer collage del Nivel 22.',
+        code: 'CUPÓN-CINE-22',
     },
     {
         id: 'gift-wish',
@@ -304,8 +304,8 @@ export const BIRTHDAY_LETTER = {
     heading: 'Para Mich, en su Nivel 22',
     paragraphs: [
         'Feliz cumpleaños, Mich. Quise armar este pequeño mundo navideño porque un mensaje normal se quedaba corto para todo lo que vivimos desde tu cumpleaños pasado.',
-        'Gracias por cada salida improvisada, por nuestras tardes de libros y museos, por los elotes, por ser mi Gwen favorita, por cuidar a Michael y por hacer que estos más de 500 días se sientan como mi etapa favorita.',
-        'Hoy estrenas tus 22 años a las 7:34 PM y solo deseo que este nuevo nivel te traiga paz, orgullo por todo lo que logras y muchísimas aventuras más juntos.',
+        'Gracias por cada salida, por cada cita, por estar ahi siempre apoyandome, por nuestros ratos en la escuela, por los elotes, por ser mi Gwen favorita, por cuidar a Michael y por hacer que estos más de 500 días se sientan como mi etapa favorita.',
+        'Hoy estrenas tus 22 años a las 7:34 PM y solo deseo que este nuevo nivel te traiga paz, orgullo por todo lo que logras y muchísimas aventuras más juntitos.',
     ],
     signature: 'Con todo mi cariño, siempre en tu equipo ♥',
     secretChestTitle: 'PREMIO SECRETO DESBLOQUEADO (5/5)',
@@ -314,7 +314,7 @@ export const BIRTHDAY_LETTER = {
 };
 
 export interface SocialLink {
-    platform: 'instagram' | 'github' | 'youtube' | 'tiktok';
+    platform: 'facebook' | 'instagram' | 'github' | 'linkedin' | 'youtube' | 'tiktok';
     label: string;
     handle: string;
     url: string;
@@ -323,11 +323,11 @@ export interface SocialLink {
 export const WELCOME_SANTA_LETTER = {
     stampTop: 'OFICINA EXPRESS DEL POLO NORTE',
     stampCode: 'EXPEDICIÓN #22 • 11 DIC 2026',
-    title: '¡HO, HO, HO! BIENVENIDA, MICHI',
+    title: '¡FELIZ NIVEL 22, MICHI!',
     paragraphs: [
-        'Estás por adentrarte en el paseo navideño más especial de todo el año: la celebración oficial de tu cumpleaños número 22.',
-        'En compañía del espíritu navideño, la nieve y un par de sorpresas escondidas, vamos a hacer un viaje por el recuento de momentos, risas y recuerdos que este año nos regaló.',
-        'Explora cada rincón del mapa, abre tus regalos y busca los 5 objetos secretos para destrabar el cofre final. ¡Hoy todo este pueblo celebra por ti!',
+        'Este año estuvo lleno de experiencias nuevas, aprendizajes y un crecimiento increíble —de esos que a veces no notas, pero que llenan de orgullo a tu familia, a tus cercanos y a todos los que te queremos.',
+        'Aunque todavía quedan muchas cosas por decirte en persona, preparamos este pequeño paseo navideño para celebrar lo especial e importante que eres y revivir juntos algunos de los mejores momentos del año.',
+        'Se vienen nuevos retos y grandes metas en tu Nivel 22, pero siempre tendrás el apoyo de los tuyos en el camino. Explora la aldea, abre tus regalos y busca los 5 objetos secretos... ¡que hoy todo este pueblo celebra por ti!',
     ],
     signature: '— Papá Noel & Ian Tranquilino ★',
     ctaLabel: 'EMPEZAR PASEO NAVIDEÑO ▶',
@@ -348,25 +348,43 @@ export const FOOTER_CONFIG = {
     },
     ianSocials: [
         {
+            platform: 'facebook',
+            label: 'Facebook',
+            handle: 'Facebook',
+            url: 'https://facebook.com/', // Pega tu perfil de Facebook
+        },
+        {
             platform: 'instagram',
             label: 'Instagram',
-            handle: '@ian_tranquilino',
-            url: 'https://instagram.com/', // Reemplaza con tu URL real
+            handle: 'Instagram',
+            url: 'https://instagram.com/', // Pega tu perfil de Instagram
         },
         {
             platform: 'github',
             label: 'GitHub',
-            handle: 'Mich_Birthday_2026',
-            url: 'https://github.com/', // Reemplaza con tu perfil/repo real
+            handle: 'GitHub',
+            url: 'https://github.com/', // Pega tu perfil de GitHub
+        },
+        {
+            platform: 'linkedin',
+            label: 'LinkedIn',
+            handle: 'LinkedIn',
+            url: 'https://linkedin.com/in/', // Pega tu perfil de LinkedIn
         },
         {
             platform: 'youtube',
             label: 'YouTube',
-            handle: 'Canal',
-            url: 'https://youtube.com/', // Reemplaza con tu canal o quítalo si no lo quieres aquí
+            handle: 'YouTube',
+            url: 'https://youtube.com/', // Pega tu canal de YouTube
         },
     ] satisfies SocialLink[],
     michSocials: [
+        {
+            platform: 'tiktok',
+            label: 'TikTok',
+            handle: 'TikTok',
+            url: 'https://tiktok.com/', // Pega su perfil de TikTok
+        },
         {
             platform: 'instagram',
             label: 'Instagram',
@@ -374,10 +392,10 @@ export const FOOTER_CONFIG = {
             url: 'https://instagram.com/ariadna._.michelle',
         },
         {
-            platform: 'tiktok',
-            label: 'TikTok',
-            handle: '@michi',
-            url: 'https://tiktok.com/', // Reemplaza con su perfil o quítalo si prefieres solo IG
+            platform: 'facebook',
+            label: 'Facebook',
+            handle: 'Facebook',
+            url: 'https://facebook.com/', // Pega su perfil de Facebook
         },
     ] satisfies SocialLink[],
 };
