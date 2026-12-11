@@ -190,14 +190,14 @@ export function PixelVillage() {
     const handleMoonClick = () => {
         const next = !auroraOn;
         setAuroraOn(next);
-        playBeep('coin');
+        playBeep('chime');
         if (next) {
             triggerAchievement('AURORA BOREAL DESBLOQUEADA', 'Tocaste la luna sobre la aldea navideña.');
         }
     };
 
     const handleSantaClick = () => {
-        playBeep('unlock');
+        playBeep('santa');
         triggerAchievement('¡HO HO HO!', 'Atrapaste a Santa sobrevolando el Nivel 22.');
     };
 

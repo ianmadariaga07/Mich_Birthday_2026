@@ -128,7 +128,7 @@ export function TreePlaza() {
 
     const handleSelectOrb = (id: string) => {
         setSelectedOrbId(id);
-        playBeep('click');
+        playBeep('chime');
     };
 
     const handleStarClick = () => {
@@ -144,7 +144,7 @@ export function TreePlaza() {
             );
             window.setTimeout(() => setShowFireworks(false), 1800);
         } else if (next > 22) {
-            playBeep('coin');
+            playBeep('gift');
             setShowFireworks(true);
             window.setTimeout(() => setShowFireworks(false), 1200);
         } else {
@@ -167,7 +167,7 @@ export function TreePlaza() {
             setPasswordError(false);
             setPasswordInput('');
             setWishDraft(userWish ?? '');
-            playBeep('unlock');
+            playBeep('magic');
             triggerAchievement('★ CLAVE ACEPTADA ★', 'Bienvenida, Mich. Ya puedes escribir tu deseo.');
         } else {
             setPasswordError(true);

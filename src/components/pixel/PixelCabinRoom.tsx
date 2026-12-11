@@ -22,7 +22,7 @@ export function PixelCabinRoom() {
     const handlePetMichael = () => {
         const next = michaelPets + 1;
         setMichaelPets(next);
-        playBeep('coin');
+        playBeep('meow');
         if (next === 1) {
             triggerAchievement(
                 'RONRONEO DEL LIC. MICHAEL',

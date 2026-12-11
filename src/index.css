@@ -460,3 +460,13 @@
     transform: translateY(-4px);
   }
 }
+
+/* Rotación continua del vinil rojo (se frena en seco al pausar) */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

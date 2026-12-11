@@ -43,7 +43,7 @@ export function FinalLetter() {
     const handleSnowmanClick = () => {
         const next = snowmanClicks + 1;
         setSnowmanClicks(next);
-        playBeep('click');
+        playBeep('jingle');
         if (next === 1) {
             triggerAchievement('AMIGO DE NIEVE', 'El muñeco de nieve ahora cambia de sombrero.');
         }
@@ -52,7 +52,7 @@ export function FinalLetter() {
     const handleChestClick = () => {
         if (!isQuestComplete) return;
         setFireworksKey((prev) => prev + 1);
-        playBeep('unlock');
+        playBeep('magic');
         if (!chestOpened) {
             setChestOpened(true);
             triggerAchievement(

@@ -48,7 +48,7 @@ export function HeroCountdown() {
     const unlocked = timeLeft.isReached || forceCelebration;
 
     const handleOrnamentTap = (unit: string) => {
-        playBeep('click');
+        playBeep('jingle');
         if (unlocked) {
             triggerAchievement('¡FELIZ NIVEL 22, MICH!', `La esfera de ${unit} celebra tu día.`);
         }

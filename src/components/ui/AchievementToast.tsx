@@ -5,7 +5,7 @@ export function AchievementToast() {
     const { activeToast } = useQuest();
 
     return (
-        <div className="pointer-events-none fixed bottom-3 left-3 z-50 max-w-xs sm:bottom-5 sm:left-5 sm:max-w-sm">
+        <div className="pointer-events-none fixed bottom-20 left-3 z-50 max-w-xs sm:bottom-24 sm:left-5 sm:max-w-sm">
             <AnimatePresence mode="wait">
                 {activeToast && (
                     <motion.div

@@ -11,9 +11,11 @@ import { FooterScene } from './components/scenes/FooterScene';
 import { QuestHud } from './components/ui/QuestHud';
 import { AchievementToast } from './components/ui/AchievementToast';
 import { WelcomeSantaModal } from './components/ui/WelcomeSantaModal';
+import { ChristmasRadio } from './components/ui/ChristmasRadio';
 
 export function App() {
     const [santaModalOpen, setSantaModalOpen] = useState(true);
+    const [musicStartSignal, setMusicStartSignal] = useState(0);
 
     return (
         <QuestProvider>
@@ -30,11 +32,15 @@ export function App() {
                     <FooterScene onReopenSantaLetter={() => setSantaModalOpen(true)} />
                 </main>
 
+                <ChristmasRadio autoStartSignal={musicStartSignal} />
                 <QuestHud />
                 <AchievementToast />
                 <WelcomeSantaModal
                     open={santaModalOpen}
-                    onClose={() => setSantaModalOpen(false)}
+                    onClose={() => {
+                        setSantaModalOpen(false);
+                        setMusicStartSignal((prev) => prev + 1);
+                    }}
                 />
             </div>
         </QuestProvider>
