@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-arcade: "Press Start 2P", monospace;
+  --font-pixel: "Pixelify Sans", sans-serif;
+
+  --color-night-sky: #0b132b;
+  --color-night-mid: #1c2541;
+  --color-snow-ice: #a8e6ff;
+  --color-snow-white: #f0f9ff;
+  --color-warm-amber: #ffb703;
+  --color-cherry-red: #d62828;
+  --color-pine-dark: #1b4332;
+  --color-pine-mid: #2d6a4f;
+  --color-wood-dark: #3b2314;
+  --color-wood-mid: #5c3a21;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-pixel), sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--color-night-sky);
+  }
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+}
+
+.pixel-btn {
+  font-family: var(--font-arcade), monospace;
+  /* ...el resto de tus estilos igual... */
+}
+
+/* Caja de diálogo estilo RPG clásico (esquinas cortadas a píxel) */
+.pixel-box {
+  background-color: #131c36;
+  border: 4px solid #f0f9ff;
+  box-shadow:
+          inset -4px -4px 0px 0px #090e1c,
+          inset 4px 4px 0px 0px #273763,
+          0 6px 0 0 #050814;
+}
+
+.pixel-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+          inset -2px -2px 0px 0px rgba(0, 0, 0, 0.4),
+          0 0 0 0 #050814;
+}
+
+/* Parpadeo escalonado (steps) para focos navideños: nada de fade suave moderno */
+@keyframes bulb-blink {
+  0%, 49% { opacity: 1; filter: brightness(1.2); }
+  50%, 100% { opacity: 0.45; filter: brightness(0.7); }
+}
+
+.animate-bulb {
+  animation: bulb-blink 1.6s steps(2, end) infinite;
+}
