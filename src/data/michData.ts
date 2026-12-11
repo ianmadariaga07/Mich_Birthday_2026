@@ -351,31 +351,31 @@ export const FOOTER_CONFIG = {
             platform: 'facebook',
             label: 'Facebook',
             handle: 'Facebook',
-            url: 'https://facebook.com/', // Pega tu perfil de Facebook
+            url: 'https://www.facebook.com/Ian.Alex.TM15', // Pega tu perfil de Facebook
         },
         {
             platform: 'instagram',
             label: 'Instagram',
             handle: 'Instagram',
-            url: 'https://instagram.com/', // Pega tu perfil de Instagram
+            url: 'https://www.instagram.com/ianmadariaga', // Pega tu perfil de Instagram
         },
         {
             platform: 'github',
             label: 'GitHub',
             handle: 'GitHub',
-            url: 'https://github.com/', // Pega tu perfil de GitHub
+            url: 'https://github.com/ianmadariaga07', // Pega tu perfil de GitHub
         },
         {
             platform: 'linkedin',
             label: 'LinkedIn',
             handle: 'LinkedIn',
-            url: 'https://linkedin.com/in/', // Pega tu perfil de LinkedIn
+            url: 'https://www.linkedin.com/in/ian-alexander-tranquilino-madariaga-7ab75b3a2/', // Pega tu perfil de LinkedIn
         },
         {
             platform: 'youtube',
             label: 'YouTube',
             handle: 'YouTube',
-            url: 'https://youtube.com/', // Pega tu canal de YouTube
+            url: 'https://youtube.com/@kyrietm?si=LomS22quz1Z743UA', // Pega tu canal de YouTube
         },
     ] satisfies SocialLink[],
     michSocials: [
@@ -383,7 +383,7 @@ export const FOOTER_CONFIG = {
             platform: 'tiktok',
             label: 'TikTok',
             handle: 'TikTok',
-            url: 'https://tiktok.com/', // Pega su perfil de TikTok
+            url: 'https://www.tiktok.com/@ariwithddd?_r=1', // Pega su perfil de TikTok
         },
         {
             platform: 'instagram',
@@ -395,7 +395,7 @@ export const FOOTER_CONFIG = {
             platform: 'facebook',
             label: 'Facebook',
             handle: 'Facebook',
-            url: 'https://facebook.com/', // Pega su perfil de Facebook
+            url: 'https://www.facebook.com/michiypooh', // Pega su perfil de Facebook
         },
     ] satisfies SocialLink[],
 };
