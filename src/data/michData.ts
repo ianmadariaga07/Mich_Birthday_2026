@@ -312,3 +312,72 @@ export const BIRTHDAY_LETTER = {
     secretChestText:
         'Encontraste los 5 objetos escondidos por todo el pueblo (hasta el camaleón y el birrete de Michael). Enséñame esta pantalla para reclamar tu regalo sorpresa extra en persona.',
 };
+
+export interface SocialLink {
+    platform: 'instagram' | 'github' | 'youtube' | 'tiktok';
+    label: string;
+    handle: string;
+    url: string;
+}
+
+export const WELCOME_SANTA_LETTER = {
+    stampTop: 'OFICINA EXPRESS DEL POLO NORTE',
+    stampCode: 'EXPEDICIÓN #22 • 11 DIC 2026',
+    title: '¡HO, HO, HO! BIENVENIDA, MICHI',
+    paragraphs: [
+        'Estás por adentrarte en el paseo navideño más especial de todo el año: la celebración oficial de tu cumpleaños número 22.',
+        'En compañía del espíritu navideño, la nieve y un par de sorpresas escondidas, vamos a hacer un viaje por el recuento de momentos, risas y recuerdos que este año nos regaló.',
+        'Explora cada rincón del mapa, abre tus regalos y busca los 5 objetos secretos para destrabar el cofre final. ¡Hoy todo este pueblo celebra por ti!',
+    ],
+    signature: '— Papá Noel & Ian Tranquilino ★',
+    ctaLabel: 'EMPEZAR PASEO NAVIDEÑO ▶',
+};
+
+export const FOOTER_CONFIG = {
+    authorName: 'Ian Tranquilino',
+    closingQuoteTitle: '¿LISTA PARA UN GRAN 2027?',
+    closingQuoteBody:
+        '¿Lista para vivir otro año lleno de experiencias inolvidables? Se viene un gran 2027 en compañía de tus seres queridos.',
+    recommendedVideo: {
+        id: '4t4AQ15yj1M',
+        url: 'https://www.youtube.com/watch?v=4t4AQ15yj1M',
+        thumbnail: 'https://i.ytimg.com/vi/4t4AQ15yj1M/hqdefault.jpg',
+        title: 'christmas lofi radio 🎄 cozy ambience to relax to',
+        channel: 'Lofi Girl',
+        note: 'Mi recomendación musical para estas fiestas: dale play aquí mismo mientras recorres el mapa o ábrelo directo en YouTube.',
+    },
+    ianSocials: [
+        {
+            platform: 'instagram',
+            label: 'Instagram',
+            handle: '@ian_tranquilino',
+            url: 'https://instagram.com/', // Reemplaza con tu URL real
+        },
+        {
+            platform: 'github',
+            label: 'GitHub',
+            handle: 'Mich_Birthday_2026',
+            url: 'https://github.com/', // Reemplaza con tu perfil/repo real
+        },
+        {
+            platform: 'youtube',
+            label: 'YouTube',
+            handle: 'Canal',
+            url: 'https://youtube.com/', // Reemplaza con tu canal o quítalo si no lo quieres aquí
+        },
+    ] satisfies SocialLink[],
+    michSocials: [
+        {
+            platform: 'instagram',
+            label: 'Instagram',
+            handle: '@ariadna._.michelle',
+            url: 'https://instagram.com/ariadna._.michelle',
+        },
+        {
+            platform: 'tiktok',
+            label: 'TikTok',
+            handle: '@michi',
+            url: 'https://tiktok.com/', // Reemplaza con su perfil o quítalo si prefieres solo IG
+        },
+    ] satisfies SocialLink[],
+};
